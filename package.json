@@ -1,0 +1,15 @@
+{
+  "name": "kysely-typecheck-repro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "measure": "npm run measure:inferred && npm run measure:loose",
+    "measure:inferred": "tsc --checkers 1 -p tsconfig.inferred.json",
+    "measure:loose": "tsc --checkers 1 -p tsconfig.loose.json",
+    "verify:sql": "node verify-sql.mjs"
+  },
+  "dependencies": { "kysely": "0.29.4" },
+  "devDependencies": { "typescript": "7.0.2" }
+}
