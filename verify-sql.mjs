@@ -8,6 +8,7 @@ import {
 } from 'kysely'
 import { compileReport as compileInferred } from './inferred.ts'
 import { compileReport as compileLoose } from './loose.ts'
+import { compileReport as compileWithoutSameRow } from './no-same-row.ts'
 
 const db = new Kysely({
   dialect: {
@@ -19,11 +20,13 @@ const db = new Kysely({
 })
 
 const inferred = compileInferred(db, 17)
-const loose = compileLoose(db, 17)
 
-assert.equal(inferred.sql, loose.sql)
-assert.deepEqual(inferred.parameters, loose.parameters)
+for (const compile of [compileWithoutSameRow, compileLoose]) {
+  const query = compile(db, 17)
+  assert.equal(query.sql, inferred.sql)
+  assert.deepEqual(query.parameters, inferred.parameters)
+}
 assert.equal([...inferred.sql.matchAll(/\bjoin\b/g)].length, 60)
 assert.equal(inferred.parameters.length, 73)
 assert.equal(inferred.parameters.at(-1), 17)
-console.log(`Same PostgreSQL SQL and parameters (60 joins, ${inferred.parameters.length} parameters).`)
+console.log(`All three variants produce the same PostgreSQL SQL (60 joins, ${inferred.parameters.length} parameters).`)

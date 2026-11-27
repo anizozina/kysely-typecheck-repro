@@ -5,8 +5,9 @@
   "type": "module",
   "engines": { "node": ">=22.18.0" },
   "scripts": {
-    "measure": "npm run measure:inferred && npm run measure:loose",
+    "measure": "npm run measure:inferred && npm run measure:no-same-row && npm run measure:loose",
     "measure:inferred": "tsc --checkers 1 -p tsconfig.inferred.json",
+    "measure:no-same-row": "tsc --checkers 1 -p tsconfig.no-same-row.json",
     "measure:loose": "tsc --checkers 1 -p tsconfig.loose.json",
     "verify:sql": "node verify-sql.mjs"
   },
