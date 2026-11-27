@@ -30,12 +30,15 @@ npm run measure:inferred -- --generateTrace trace-inferred
 
 ## Benchmark results
 
-In the initial two-variant benchmark, both variants passed type checking in one local run of `npm run measure`. Each compiler run loaded 342 files. The no-SameRow variant was added later and its diagnostics are pending. [Initial benchmark revision](https://github.com/anizozina/kysely-typecheck-repro/tree/71e085a)
+All three variants passed type checking in one local run of `npm run measure`.
 
-| TypeScript diagnostic | Inferred | Loose | Reduction |
+| TypeScript diagnostic | Typed + `SameRow` | Typed without `SameRow` | `Kysely<any>` |
 | --- | ---: | ---: | ---: |
-| Instantiations | 432,429 | 110,145 | 74.5% |
-| Check time | 0.132 s | 0.034 s | 74.2% |
-| Memory used | 58,394 K | 53,123 K | 9.0% |
+| Files | 343 | 343 | 342 |
+| Instantiations | 432,429 | 426,325 | 110,145 |
+| Check time | 0.133 s | 0.130 s | 0.034 s |
+| Memory used | 58,329 K | 58,243 K | 53,128 K |
 
-These measurements are for the synthetic fixture. The timing comes from a single run. The SQL comparison also passed on Node.js 24.
+Removing `SameRow` reduced instantiations by 6,104 (1.4%). Switching the query builder to `Kysely<any>` reduced them further by 316,180 (74.2% relative to the typed query without `SameRow`).
+
+These measurements are for the synthetic fixture. Timings come from a single run. The SQL comparison also passed on Node.js 24.
