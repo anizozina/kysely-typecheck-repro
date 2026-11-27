@@ -27,6 +27,14 @@ Run either variant on its own with `npm run measure:inferred` or `npm run measur
 npm run measure:inferred -- --generateTrace trace-inferred
 ```
 
-## Benchmark status
+## Benchmark results
 
-The SQL comparison has passed on Node.js 24. The compiler diagnostics comparison is pending. The figures in the original article were measured in the application and are separate from this fixture.
+Both variants passed type checking in one local run of `npm run measure`. Each compiler run loaded 342 files.
+
+| TypeScript diagnostic | Inferred | Loose | Reduction |
+| --- | ---: | ---: | ---: |
+| Instantiations | 432,429 | 110,145 | 74.5% |
+| Check time | 0.132 s | 0.034 s | 74.2% |
+| Memory used | 58,394 K | 53,123 K | 9.0% |
+
+These measurements are for the synthetic fixture. The timing comes from a single run. The SQL comparison also passed on Node.js 24.
